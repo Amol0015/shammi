@@ -14,5 +14,6 @@ test('page title', async ({ page }) => {
  
   await page.getByRole('button', { name: 'START' }).click();
    await page.locator("//a[text()='Blog']").click();
+  console.log("change");
   await page.waitForTimeout(6000);
 });

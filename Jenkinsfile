@@ -1,23 +1,20 @@
 pipeline {
     agent any
 
-    // 1. वेळापत्रक (दररोज रात्री १०:३० वाजता आपोआप चालण्यासाठी)
     triggers {
         cron('30 22 * * 1-7')
     }
 
-    // 2. सर्व टप्पे (Stages)
     stages {
         stage('Checkout Code') {
             steps {
-                // GitHub वरून लेटेस्ट कोड घेणे
-                git branch: 'master', url: 'https://github.com'
+                // इथे पूर्ण GitHub लिंक असणे आवश्यक आहे
+                git branch: 'master', url: 'https://github.com/Amol0015/shammi.git'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                // आवश्यक पॅकेजेस आणि ब्राउझर इन्स्टॉल करणे
                 bat 'call npm install'
                 bat 'call npx playwright install'
             }
@@ -25,16 +22,13 @@ pipeline {
 
         stage('Run Playwright Tests') {
             steps {
-                // सर्व API आणि UI टेस्ट्स चालवणे
                 bat 'call npx playwright test'
             }
         }
     }
 
-    // 3. टेस्ट संपल्यावर रिपोर्ट आणि ईमेल पाठवणे (Post Actions)
     post {
         always {
-            // HTML Report Jenkins मध्ये जोडणे
             publishHTML(target: [
                 allowMissing: false,
                 alwaysLinkToLastBuild: true,
